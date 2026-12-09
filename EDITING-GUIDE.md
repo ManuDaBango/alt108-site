@@ -23,6 +23,7 @@ site/                    <- this whole folder is what you upload
   index.html             main page (all sections, top to bottom)
   css/style.css          all styling; colours are at the very top
   js/main.js             phone menu + contact form
+  js/sam-widget.js       floating "Talk to Sam" button (Vapi keys go here)
   images/                photos and the little tab icon
   assettracker/          MAIN demo: asset tracker page (with the workflow picture)
   inspector/index.html   demo page for the inspection reports
@@ -100,6 +101,23 @@ Right now the form opens the visitor's email app with their answers already fill
 
 5. Upload the site again, then test the form with your own details.
 
+## Switch on the "Talk to Sam" button
+
+Every main page (home, asset tracker, inspector, receptionist, Frueets info) loads `js/sam-widget.js`. It adds a floating button in the bottom-right corner where visitors can talk or type to Sam, the same Vapi agent that answers 0495 102 009. The button stays hidden until you add your keys.
+
+1. In dashboard.vapi.ai open **API Keys**, then under **Public API Keys** choose **Add Key**. Set **Allowed Origins** to `https://alt108.com` and `https://www.alt108.com`, set **Allowed Assistants** to Sam, then **Create Public Token** and copy it. Use the **public** key only, never the private one.
+2. In **Assistants**, open Sam and copy the Assistant ID.
+3. Open `js/sam-widget.js` and paste them between the quotes:
+
+   ```js
+   const SAM_PUBLIC_KEY = "paste-public-key-here";
+   const SAM_ASSISTANT_ID = "paste-assistant-id-here";
+   ```
+
+4. Commit. Once Cloudflare publishes, open www.alt108.com and try both talking and typing.
+
+Because of the allowed origins, the button only works on alt108.com, not when you open the files on your own computer. To remove the button from one page, delete the `sam-widget.js` line near the bottom of that page.
+
 ## Put it live on Cloudflare
 
 Your inspection app is currently the home page of alt108.com. When you upload this site, it moves to **alt108.com/inspector**, and the new main page takes its place.
@@ -120,4 +138,5 @@ Every time you edit the files, repeat step 3. That's how you publish changes.
 - [ ] Test the contact form end to end (see "Connect the contact form").
 - [ ] Check the asset tracker and Airtable panels load inside the demo pages. If one stays blank, the "Open ↗" link still works.
 - [ ] Add the line "Demo data resets every night" back on the demo pages only once that reset is actually running.
+- [ ] Add your Vapi keys to `js/sam-widget.js` and test the "Talk to Sam" button.
 - [ ] Look at the site on your phone.
