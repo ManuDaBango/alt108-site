@@ -98,3 +98,20 @@ if (samKeysFilledIn) {
   // text have the class "sam-widget-hint" and start hidden.
   document.querySelectorAll(".sam-widget-hint").forEach(el => (el.hidden = false));
 }
+
+
+/* ---------- "CHAT WITH SAM NOW" BUTTONS (no need to edit) ----------
+   Any link or button on a page with  data-open-sam  in its tag opens
+   the Sam widget, as if the visitor had tapped the floating button.
+   Example:  <a href="receptionist/" data-open-sam>Chat with Sam now</a>
+   If the widget isn't on the page (keys missing, or Vapi is down), the
+   link just works as a normal link, so nothing ever looks broken. */
+document.querySelectorAll("[data-open-sam]").forEach(link => {
+  link.addEventListener("click", (event) => {
+    // The floating button Vapi draws is the clickable box inside <vapi-widget>
+    const samButton = document.querySelector('vapi-widget [style*="cursor: pointer"]');
+    if (!samButton) return;      // no widget: let the link do its normal job
+    event.preventDefault();      // widget found: stay on this page...
+    samButton.click();           // ...and open Sam
+  });
+});

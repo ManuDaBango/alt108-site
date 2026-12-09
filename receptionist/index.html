@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI receptionist demo · alt108</title>
-  <meta name="description" content="Call a live AI voice receptionist that knows the business, talks naturally and passes urgent calls straight on.">
+  <meta name="description" content="Chat with Sam, a live AI receptionist, by text or voice right in your browser. It knows the business and passes urgent enquiries straight on.">
   <!-- "../" means "go up one folder", because this page sits inside its own folder -->
   <link rel="icon" href="../images/favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
@@ -42,36 +42,42 @@
     <div class="demo-hero-grid">
       <div class="tile dark">
         <span class="chip">Demo · AI receptionist</span>
-        <h1 style="margin-top:18px">Never miss a call again, even when everyone's on the tools.</h1>
+        <h1 style="margin-top:18px">Never miss an enquiry again, even when everyone's on the tools.</h1>
         <p class="lead">
           "We're understaffed. We can't find the right people, and when we do they're too expensive or they quit."
-          This voice agent answers the phone, knows the business, has a natural conversation and
-          passes urgent calls straight on.
+          Meet Sam, an AI receptionist that sits on your website. Visitors type or talk to it straight from
+          their browser, with no number to dial and no app to install. It knows the business, has a natural
+          conversation and passes urgent enquiries straight on. The same agent can answer your phone line too.
         </p>
       </div>
       <div class="tile stat">
         <span>Always answering</span>
         <span class="big-number">24/7</span>
-        <span>It runs day and night, and never misses a call.</span>
+        <span>On your website and on the phone, day and night.</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 2. TRY IT: call the demo.
+<!-- 2. TRY IT: chat with Sam in the browser (main way), or call (backup).
+     The "Chat with Sam now" button has data-open-sam, which tells
+     js/sam-widget.js to open the floating Sam widget. If the widget isn't
+     loaded for some reason, the button does nothing harmful (it just
+     reloads this page).
      To change the number, edit both the tel: link (+61 format, no spaces
      or leading 0) and the words you can see. It's on the home page demo card too. -->
 <section>
   <div class="wrap demo-hero-grid">
     <div class="tile orange">
-      <h2>Try it: give it a call</h2>
-      <p>Ring the number below from any phone. The agent knows alt108's services and will talk with you like a receptionist would.</p>
-      <a class="call-id" href="tel:+61495102009" style="color:#fff;text-decoration:none">0495 102 009</a>
+      <h2>Try it: chat with Sam now</h2>
+      <p>Type a question, or switch to voice and talk out loud through your computer or phone. Sam knows alt108's services and replies like a real receptionist would.</p>
+      <div class="btn-row" style="margin-top:14px">
+        <a class="btn btn-white" href="./" data-open-sam>Chat with Sam now</a>
+      </div>
+      <p style="margin-top:12px">You can also open Sam any time from the "Talk to Sam" button in the bottom-right corner.</p>
+      <p style="margin-top:12px"><strong>Prefer the phone?</strong> Ring the same agent on
+        <a href="tel:+61495102009" style="color:#fff">0495 102 009</a>.</p>
       <p style="margin-top:12px">Urgent enquiries reach Manu straight away. Everything else is logged for follow-up.</p>
-      <!-- BROWSER HINT: starts hidden ("hidden"). js/sam-widget.js shows it
-           only once your Vapi keys are filled in, so it never points to a
-           button that isn't there. -->
-      <p class="sam-widget-hint" hidden style="margin-top:12px"><strong>No phone handy?</strong> Tap the "Talk to Sam" button in the bottom-right corner to talk or type to the same agent in your browser.</p>
     </div>
     <div class="tile">
       <h3>Things to ask it</h3>
@@ -92,15 +98,15 @@
     <div class="facts">
       <div class="tile">
         <h3>It answers like a person</h3>
-        <p>A natural voice that listens, asks follow-up questions and doesn't read from a script.</p>
+        <p>By text or by voice, it listens, asks follow-up questions and doesn't read from a script.</p>
       </div>
       <div class="tile">
         <h3>It knows your business</h3>
         <p>Services, prices, opening hours and common questions, all loaded in before it goes live.</p>
       </div>
       <div class="tile">
-        <h3>It sorts the calls</h3>
-        <p>Urgent calls go straight to the right person. The rest are written up and logged, so nothing is lost.</p>
+        <h3>It sorts the enquiries</h3>
+        <p>Urgent chats and calls go straight to the right person. The rest are written up and logged, so nothing is lost.</p>
       </div>
     </div>
   </div>
@@ -113,7 +119,7 @@
       <h2>One part of a virtual employee</h2>
       <p class="lead">The receptionist is one small AI agent with one narrow job. Pick a few agents and together they become an assistant that runs around the clock:</p>
       <ul class="outcomes">
-        <li>After-hours calls</li>
+        <li>After-hours chats and calls</li>
         <li>Booking requests</li>
         <li>Quote enquiries</li>
         <li>Common questions</li>
@@ -131,7 +137,7 @@
       <ul class="built-with">
         <li>Vapi voice AI</li><li>n8n</li>
       </ul>
-      <h2>Which calls does your team miss?</h2>
+      <h2>Which enquiries does your team miss?</h2>
       <div class="btn-row">
         <a class="btn btn-orange" href="../#contact">Book a free strategy session</a>
         <a class="btn btn-white" href="../#demos">See other demos</a>
