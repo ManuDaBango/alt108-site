@@ -68,6 +68,10 @@
       <p>Ring the number below from any phone. The agent knows alt108's services and will talk with you like a receptionist would.</p>
       <a class="call-id" href="tel:+61495102009" style="color:#fff;text-decoration:none">0495 102 009</a>
       <p style="margin-top:12px">Urgent enquiries reach Manu straight away. Everything else is logged for follow-up.</p>
+      <!-- BROWSER HINT: starts hidden ("hidden"). js/sam-widget.js shows it
+           only once your Vapi keys are filled in, so it never points to a
+           button that isn't there. -->
+      <p class="sam-widget-hint" hidden style="margin-top:12px"><strong>No phone handy?</strong> Tap the "Talk to Sam" button in the bottom-right corner to talk or type to the same agent in your browser.</p>
     </div>
     <div class="tile">
       <h3>Things to ask it</h3>
@@ -146,5 +150,8 @@
 </footer>
 
 <script src="../js/main.js"></script>
+<!-- SAM WIDGET: the floating "Talk to Sam" button (talk or type to the AI receptionist).
+     Keys and settings live in js/sam-widget.js. Delete this line to remove it from this page. -->
+<script src="../js/sam-widget.js"></script>
 </body>
 </html>
