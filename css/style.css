@@ -345,3 +345,26 @@ input[type="file"] { background: transparent; padding: 6px 0; }
 
 /* The call-in number on the AI receptionist page */
 .call-id { display: block; font: 800 clamp(1.5rem, 3vw, 2.2rem)/1.1 var(--font-head); letter-spacing: -0.03em; margin: 8px 0; }
+
+/* ---------------------------------------------------------------------
+   SAM CHAT PANEL: keep it inside the screen on phones
+   Vapi's widget draws its chat panel a fixed 28rem (448px) wide and
+   40rem (640px) tall, pinned to the bottom-right corner. An iPhone 13
+   screen is only 390px wide, so the extra width spilled off the LEFT
+   edge and visitors couldn't see the start of each message.
+   Think of a picture frame wider than the wall: we give it a "never
+   wider than the wall" rule. Vapi sets width and height directly on
+   the panel, but max-width and max-height still win over them, so the
+   panel shrinks to fit small screens and stays the same on computers.
+   100vw = full screen width, 100dvh = visible screen height (the d
+   means it allows for the phone's address bar). "- 3rem" leaves a
+   1.5rem gap on each side, matching Vapi's gap from the corner.
+   --------------------------------------------------------------------- */
+vapi-widget [style*="width:"]  { max-width: calc(100vw - 3rem); }
+vapi-widget [style*="height:"] {
+  max-height: calc(100vh - 3rem);   /* older browsers */
+  max-height: calc(100dvh - 3rem);  /* newer browsers, allows for the address bar */
+}
+/* The message box would otherwise refuse to shrink and push the
+   send and microphone buttons off the right edge of the panel. */
+vapi-widget input { min-width: 0; }
